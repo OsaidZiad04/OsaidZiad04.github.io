@@ -1,59 +1,19 @@
-# Osaid Ziad Alhawamdeh | AI Engineer Portfolio
+# Osaid Ziad Alhawamdeh — AI Engineer & Trainer
 
-Live site: [https://osaidziad04.github.io/](https://osaidziad04.github.io/)
+[Visit the portfolio](https://osaidziad04.github.io/)
 
-This repository contains the GitHub Pages portfolio for Osaid Ziad Alhawamdeh, an AI Engineer focused on applied AI systems across RAG and LLM workflows, computer vision, cybersecurity AI, NLP, data analysis, and production-minded AI prototypes.
+The home page features applied AI projects, hands-on workshops and recognition. Five case studies live under `projects/`. The site uses semantic HTML, CSS and vanilla JavaScript with no build step or tracking scripts.
 
-## Featured Projects
+## Local preview
 
-- [SOC Copilot - AI-Powered RAG Assistant for SOC Analysts](https://github.com/OsaidZiad04/soc-copilot-rag-llm)
-- [SentinelAI - Intelligent Violence Detection System](https://github.com/OsaidZiad04/SentinelAI-Violence-Detection)
-- [PharmaGuard AI - Pharmacist-Centered AI Copilot Prototype](https://github.com/OsaidZiad04/pharmaguard-ai)
-- [Car Price Predictor](https://github.com/OsaidZiad04/car-price-predictor)
-- Network Traffic Classification case study
+Run `python -m http.server 8000` from the repository root and open [localhost](http://localhost:8000/). GitHub Pages publishes from the root of the main branch.
 
-## Portfolio Tech Stack
+## Editing the site
 
-- Static HTML5
-- Modern CSS3
-- Vanilla JavaScript
-- GitHub Pages
-- Jekyll-compatible metadata
+- Update project summaries in `index.html` and detailed write-ups in `projects/`. Keep filenames stable for incoming links from the GitHub profile.
+- The shared styles, scripts, OZ mark, project covers, social preview and three rendered sculptures are in `assets/studio/`.
+- Local Inter font subsets are distributed under the SIL Open Font License. See [OFL.txt](assets/studio/OFL.txt).
+- The Download CV links point to `assets/cv/Osaid_Ziad_Alhawamdeh_AI_Engineer_CV_2026_Final.pdf`.
+- Preserve the exact capitalization of existing photo paths on GitHub Pages.
 
-## Local Run Instructions
-
-No package installation is required.
-
-```bash
-python -m http.server 8000
-```
-
-Then open:
-
-```text
-http://localhost:8000
-```
-
-## GitHub Pages Deployment
-
-This repository is designed to deploy from the `main` branch at the repository root.
-
-1. Push changes to `main`.
-2. In GitHub, confirm Pages is set to deploy from `main` and `/ (root)`.
-3. Visit [https://osaidziad04.github.io/](https://osaidziad04.github.io/) after the Pages build completes.
-
-## CV PDF
-
-The portfolio includes "Download CV" buttons that point to:
-
-```text
-assets/cv/Osaid_Ziad_Alhawamdeh_AI_Engineer_CV_2026_Final.pdf
-```
-
-If the PDF is not already in the repository, place the final CV file at that exact path before deployment.
-
-## Contact
-
-- Email: [osaidziad84@gmail.com](mailto:osaidziad84@gmail.com)
-- GitHub: [https://github.com/OsaidZiad04](https://github.com/OsaidZiad04)
-- LinkedIn: [https://www.linkedin.com/in/osaid-z-alhawamdeh/](https://www.linkedin.com/in/osaid-z-alhawamdeh/)
+Check the homepage and all case studies on small and large screens. Test navigation, dark mode, the sculpture controls, image enlargement, the CV download and reduced motion.

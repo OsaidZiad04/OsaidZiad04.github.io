@@ -1,314 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lawz AI JO Case Study | Osaid Ziad Alhawamdeh</title>
-    <meta name="description" content="Lawz AI JO is an Arabic-capable, source-grounded legal information prototype for selected Jordanian labour-law material, with visible evidence, backend-generated citations, and a guarded Neo4j proof of concept.">
-    <meta name="author" content="Osaid Ziad Alhawamdeh">
-    <meta name="theme-color" content="#0b1120">
-    <link rel="canonical" href="https://osaidziad04.github.io/projects/lawz-ai-jo.html">
-    <meta property="og:title" content="Lawz AI JO — Arabic Legal RAG Case Study">
-    <meta property="og:description" content="A source-grounded Arabic legal information prototype for selected Jordanian labour-law material.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://osaidziad04.github.io/projects/lawz-ai-jo.html">
-    <meta property="og:image" content="https://osaidziad04.github.io/assets/images/projects/lawz-ai-jo/lawz-home.jpeg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lawz AI JO — Arabic Legal RAG Case Study">
-    <meta name="twitter:description" content="A source-grounded Arabic legal information prototype for selected Jordanian labour-law material.">
-    <meta name="twitter:image" content="https://osaidziad04.github.io/assets/images/projects/lawz-ai-jo/lawz-home.jpeg">
-    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-    <link rel="stylesheet" href="../assets/css/style.css?v=portfolio-v1-lawz">
-    <link rel="stylesheet" href="../assets/css/lawz-case-study.css?v=lawz-case-study-v1">
-    <script>document.documentElement.classList.add("js");</script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareSourceCode",
-      "name": "Lawz AI JO",
-      "description": "A source-grounded Arabic legal information prototype for selected Jordanian labour-law material.",
-      "codeRepository": "https://github.com/Group1-team7/main-repo",
-      "programmingLanguage": ["Python", "JavaScript"],
-      "author": {
-        "@type": "Person",
-        "name": "Osaid Ziad Alhawamdeh",
-        "url": "https://osaidziad04.github.io/"
-      }
-    }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawz AI JO — Osaid Ziad Alhawamdeh</title>
+<meta name="description" content="An Arabic assistant that pairs answers about Jordanian labour law with the passages behind them.">
+<meta name="author" content="Osaid Ziad Alhawamdeh">
+<link rel="canonical" href="https://osaidziad04.github.io/projects/lawz-ai-jo.html">
+<meta property="og:title" content="Lawz AI JO — Osaid Ziad Alhawamdeh">
+<meta property="og:type" content="article">
+<meta property="og:description" content="An Arabic assistant that pairs answers about Jordanian labour law with the passages behind them.">
+<meta property="og:url" content="https://osaidziad04.github.io/projects/lawz-ai-jo.html">
+<meta property="og:image" content="https://osaidziad04.github.io/assets/studio/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/studio/oz.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/studio/inter-700.woff" as="font" type="font/woff" crossorigin>
+<script>try {if(localStorage.getItem('oz-theme')==='dark')document.documentElement.dataset.theme='dark'} catch {} document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../assets/studio/site.css">
+<script src="../assets/studio/site.js" defer></script>
 </head>
-<body class="case-page lawz-case-page">
-    <a class="skip-link" href="#case-main">Skip to case study</a>
-    <div class="reading-progress-track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <span data-reading-progress></span>
-    </div>
-
-    <header class="site-header">
-        <nav class="nav-shell" aria-label="Primary navigation">
-            <a class="brand-mark" href="../index.html#top" aria-label="Osaid Ziad Alhawamdeh — portfolio home">
-                <img src="../assets/logo-oz.svg" width="38" height="38" alt="">
-            </a>
-            <div class="nav-links">
-                <a href="../index.html#top">Home</a>
-                <a href="../index.html#projects">Projects</a>
-                <a href="../index.html#skills">Skills</a>
-                <a href="../index.html#awards">Awards</a>
-                <a href="../index.html#about">About</a>
-                <a href="../index.html#contact">Contact</a>
-            </div>
-            <a class="nav-cta" href="../index.html#projects">← Back to portfolio</a>
-        </nav>
-    </header>
-
-    <nav class="lawz-project-nav" aria-label="Lawz AI JO case study sections" data-case-nav>
-        <div class="lawz-project-nav-inner">
-            <a href="#overview">Overview</a>
-            <a href="#role">My role</a>
-            <a href="#architecture">Architecture</a>
-            <a href="#evidence">Evidence</a>
-            <a href="#evaluation">Evaluation</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#repository">Repository</a>
-        </div>
-    </nav>
-
-    <main id="case-main" data-case-study>
-        <header class="lawz-hero section-wrap" id="overview">
-            <div class="lawz-hero-copy reveal">
-                <p class="lawz-kicker">AI.SPIRE Capstone · Flagship Project</p>
-                <h1>Lawz AI JO</h1>
-                <p class="lawz-hero-lede">A source-grounded Arabic legal information prototype for selected Jordanian labour-law material.</p>
-                <p class="lawz-hero-summary">Lawz retrieves local legal evidence, produces an initial Arabic explanation, and returns backend-generated citations so the answer can be inspected—not simply trusted.</p>
-                <div class="lawz-hero-actions">
-                    <a class="btn btn-primary" href="#architecture">Follow the system ↓</a>
-                    <a class="btn btn-ghost" href="https://github.com/Group1-team7/main-repo" target="_blank" rel="noopener noreferrer">View repository ↗</a>
-                </div>
-            </div>
-
-            <figure class="lawz-hero-visual reveal">
-                <img src="../assets/images/projects/lawz-ai-jo/lawz-home.jpeg" width="1561" height="909" alt="Lawz AI JO homepage showing the legal assistant and knowledge graph research paths">
-                <figcaption>Lawz AI JO product interface · Arabic-capable and direction-aware</figcaption>
-            </figure>
-
-            <dl class="lawz-facts reveal" aria-label="Lawz AI JO project facts">
-                <div>
-                    <dt>Role</dt>
-                    <dd>Team Lead · Frontend · Evaluation</dd>
-                </div>
-                <div>
-                    <dt>Primary path</dt>
-                    <dd>Arabic RAG with visible citations</dd>
-                </div>
-                <div>
-                    <dt>Status</dt>
-                    <dd>Selected-corpus prototype · Not legal advice</dd>
-                </div>
-            </dl>
-        </header>
-
-        <section class="lawz-section section-wrap" id="role">
-            <div class="lawz-section-heading reveal">
-                <span class="lawz-section-index">01</span>
-                <div>
-                    <p class="lawz-kicker">Problem, scope &amp; my role</p>
-                    <h2>Turning legal answers into inspectable research.</h2>
-                </div>
-            </div>
-
-            <div class="lawz-story-grid reveal">
-                <div class="lawz-prose">
-                    <p>Jordanian labour-law questions often require Arabic research across legal provisions and supporting guidance. A general chatbot may sound confident without showing which source supports its answer.</p>
-                    <p>Lawz narrows the problem to selected labour-law material. The primary RAG path retrieves relevant evidence before generation, then exposes the supporting references in the interface.</p>
-                    <div class="lawz-boundary">
-                        <strong>Legal boundary</strong>
-                        <p>The system provides an initial AI-supported explanation. It is not lawyer-validated, not legal advice, and does not replace the official legal text or a qualified legal professional.</p>
-                    </div>
-                </div>
-
-                <div class="lawz-role-block">
-                    <p class="lawz-mini-label">Osaid's contribution</p>
-                    <ul class="lawz-role-list">
-                        <li>Team leadership and cross-component coordination</li>
-                        <li>Frontend development for an Arabic-capable, direction-aware interface</li>
-                        <li>Evaluation framework and result interpretation</li>
-                        <li>Cross-component QA and system integration</li>
-                        <li>Final technical presentation</li>
-                    </ul>
-                    <p class="lawz-ownership-note">This was a team project. These responsibilities do not imply sole ownership of the backend, retrieval, deployment, or knowledge-graph components.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="lawz-section section-wrap" id="architecture">
-            <div class="lawz-section-heading reveal">
-                <span class="lawz-section-index">02</span>
-                <div>
-                    <p class="lawz-kicker">Architecture &amp; workflow</p>
-                    <h2>Question → retrieval → grounded answer → visible citations.</h2>
-                </div>
-            </div>
-
-            <div class="lawz-architecture reveal" aria-label="Lawz AI JO primary RAG workflow">
-                <article class="lawz-system-step">
-                    <span>01 · Ask</span>
-                    <h3>Arabic legal question</h3>
-                    <p>The user asks a focused question about the selected Jordanian labour-law corpus.</p>
-                </article>
-                <article class="lawz-system-step">
-                    <span>02 · Retrieve</span>
-                    <h3>Relevant legal evidence</h3>
-                    <p>Multilingual embeddings and Weaviate retrieve legal chunks, followed by a small reranking step.</p>
-                </article>
-                <article class="lawz-system-step">
-                    <span>03 · Ground</span>
-                    <h3>Constrained explanation</h3>
-                    <p>FastAPI orchestrates a prompt grounded in the retrieved material, including weak-evidence behavior.</p>
-                </article>
-                <article class="lawz-system-step">
-                    <span>04 · Cite</span>
-                    <h3>Inspectable response</h3>
-                    <p>The backend creates citations from retrieved chunks and returns them with the Arabic answer.</p>
-                </article>
-            </div>
-
-            <div class="lawz-stack-line reveal" aria-label="Core project stack">
-                <span>Next.js interface</span>
-                <span>FastAPI orchestration</span>
-                <span>Multilingual E5</span>
-                <span>Weaviate retrieval</span>
-            </div>
-            <p class="lawz-architecture-note reveal">The model is not trusted to invent or format citations. Citation data is created server-side from the evidence returned by retrieval.</p>
-        </section>
-
-        <section class="lawz-section section-wrap" id="evidence">
-            <div class="lawz-section-heading reveal">
-                <span class="lawz-section-index">03</span>
-                <div>
-                    <p class="lawz-kicker">Evidence &amp; knowledge graph</p>
-                    <h2>Proof appears beside the explanation.</h2>
-                </div>
-            </div>
-
-            <div class="lawz-evidence-layout reveal">
-                <figure class="lawz-proof-visual">
-                    <button type="button" data-lightbox-open data-caption="Retrieved legal evidence with source identifiers and relevance details">
-                        <img src="../assets/images/projects/lawz-ai-jo/lawz-retrieved-evidence.jpeg" width="1496" height="948" alt="Lawz AI JO retrieved evidence cards with source identifiers and relevance details" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>Retrieved evidence remains available for inspection.</figcaption>
-                </figure>
-
-                <div class="lawz-prose">
-                    <h3>Evidence is part of the product.</h3>
-                    <p>The interface presents the concise answer, legal references, retrieved evidence, chunk identifiers, and technical retrieval details. A reviewer can compare the generated explanation with the context that entered the prompt.</p>
-                    <p>When the available material cannot support an answer, the system returns an explicit limitation and clears unrelated citations.</p>
-                    <div class="lawz-kg-note">
-                        <span>Guarded secondary layer</span>
-                        <h3>Neo4j proof of concept</h3>
-                        <p>A separate Text2Cypher path explores legal relationships through validated, read-only Cypher. It remains experimental and should not be described as a complete GraphRAG or as the production answer path.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="lawz-section section-wrap" id="evaluation">
-            <div class="lawz-section-heading reveal">
-                <span class="lawz-section-index">04</span>
-                <div>
-                    <p class="lawz-kicker">Evaluation &amp; limitations</p>
-                    <h2>Credibility includes what the system cannot claim.</h2>
-                </div>
-            </div>
-
-            <div class="lawz-evaluation-grid reveal">
-                <div class="lawz-evaluation-method">
-                    <p class="lawz-mini-label">Evaluation framework</p>
-                    <ol>
-                        <li><strong>Baseline</strong><span>Frozen held-out set with a deterministic BM25-only Top-1 comparison.</span></li>
-                        <li><strong>Full system</strong><span>Three RAG runs to capture variation across generated responses.</span></li>
-                        <li><strong>Human judgment</strong><span>Legal correctness, evidence support, citation relevance, and material hallucination review.</span></li>
-                    </ol>
-                    <p class="lawz-status-note"><strong>Current status:</strong> the framework is implemented and final human review is in progress. No final evaluation score is claimed here.</p>
-                </div>
-
-                <aside class="lawz-limitations" aria-labelledby="limitations-title">
-                    <p class="lawz-mini-label">Current boundaries</p>
-                    <h3 id="limitations-title">What Lawz does not claim</h3>
-                    <ul>
-                        <li>Coverage beyond the selected legal corpus</li>
-                        <li>Lawyer validation or production legal advice</li>
-                        <li>A complete graph retrieval layer</li>
-                        <li>A finalized human-reviewed evaluation result</li>
-                        <li>A fully localized Arabic frontend</li>
-                    </ul>
-                </aside>
-            </div>
-        </section>
-
-        <section class="lawz-section section-wrap" id="gallery">
-            <div class="lawz-section-heading reveal">
-                <span class="lawz-section-index">05</span>
-                <div>
-                    <p class="lawz-kicker">Product gallery</p>
-                    <h2>Three views, each documenting one part of the system.</h2>
-                </div>
-            </div>
-
-            <div class="lawz-gallery reveal">
-                <figure>
-                    <button type="button" data-lightbox-open data-caption="Arabic legal assistant response with visible citations and legal disclaimer">
-                        <img src="../assets/images/projects/lawz-ai-jo/lawz-legal-assistant.jpeg" width="1496" height="948" alt="Arabic Lawz AI JO response with visible citations and a legal disclaimer" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption><strong>01 · Assistant</strong><span>Grounded Arabic explanation</span></figcaption>
-                </figure>
-                <figure>
-                    <button type="button" data-lightbox-open data-caption="Retrieved legal evidence with source identifiers and relevance details">
-                        <img src="../assets/images/projects/lawz-ai-jo/lawz-retrieved-evidence.jpeg" width="1496" height="948" alt="Retrieved legal evidence with source identifiers and relevance details" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption><strong>02 · Evidence</strong><span>Source material for inspection</span></figcaption>
-                </figure>
-                <figure>
-                    <button type="button" data-lightbox-open data-caption="Technical retrieval details and legal references">
-                        <img src="../assets/images/projects/lawz-ai-jo/lawz-retrieval-details.jpeg" width="691" height="834" alt="Lawz AI JO technical retrieval details and legal references" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption><strong>03 · Retrieval details</strong><span>References and technical context</span></figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section class="lawz-section section-wrap" id="repository">
-            <div class="lawz-repository reveal">
-                <div>
-                    <p class="lawz-kicker">Repository &amp; implementation</p>
-                    <h2>Inspect the system and evaluation workflow.</h2>
-                    <p>The public repository contains the Arabic RAG path, FastAPI service, Next.js interface, Weaviate retrieval, separate Neo4j proof of concept, tests, and evaluation tooling.</p>
-                </div>
-                <div class="lawz-repository-actions">
-                    <a class="btn btn-primary" href="https://github.com/Group1-team7/main-repo" target="_blank" rel="noopener noreferrer">Open repository ↗</a>
-                    <a class="btn btn-ghost" href="../index.html#projects">View all projects</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <nav class="lawz-pagination section-wrap" aria-label="Previous and next project">
-        <a href="car-price-predictor.html"><span>Previous project</span><strong>← Car Price Predictor</strong></a>
-        <a href="soc-copilot.html"><span>Next project</span><strong>SOC Copilot →</strong></a>
-    </nav>
-
-    <footer class="site-footer lawz-footer">
-        <p>Osaid Ziad Alhawamdeh · AI Engineer</p>
-        <p>© <span id="year">2026</span> · Lawz AI JO Case Study</p>
-    </footer>
-
-    <dialog class="lawz-lightbox" data-lightbox aria-label="Expanded project screenshot">
-        <img width="1200" height="800" alt="">
-        <footer>
-            <p data-lightbox-caption></p>
-            <button type="button" data-lightbox-close>Close</button>
-        </footer>
-    </dialog>
-
-    <script src="../assets/js/main.js?v=portfolio-v1-lawz" defer></script>
-    <script src="../assets/js/case-study.js?v=lawz-case-study-v1" defer></script>
-</body>
-</html>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+<a href="../#top" class="logo" aria-label="Osaid Ziad Alhawamdeh, home"><img src="../assets/studio/oz.svg" width="60" height="38" alt=""></a>
+<nav id="nav" aria-label="Main"><a href="../#projects">Work</a><a href="../#training">Training</a><a href="../#about">About</a><a href="../#contact">Contact</a></nav>
+<div class="tools"><button id="theme" aria-label="Dark mode" aria-pressed="false"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20.4 14A9 9 0 0 1 10 3.6 8.6 8.6 0 1 0 20.4 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0"/></svg></button>
+<a class="pill cv" href="../assets/cv/Osaid_Ziad_Alhawamdeh_AI_Engineer_CV_2026_Final.pdf" download>Download CV <svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h18M3 17h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+</div></header>
+<main id="main">
+<article class="wrap study" id="case-main">
+<a class="link back" href="../#projects">All work <svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+<div class="duo opening" id="overview">
+<div><div class="eyebrow">AI.SPIRE capstone</div>
+<h1>Lawz AI JO<span>.</span></h1><p>An Arabic assistant that pairs answers about Jordanian labour law with the passages behind them.</p>
+<div class="actions" id="repository"><a class="pill primary" href="https://github.com/Group1-team7/main-repo">View repository <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
+<span class="cover lawz-ai-jo"><img alt="" loading="eager" width="800" height="460" src="../assets/studio/lawz-ai-jo.svg"><span class="serial">01 / RAG</span><strong>Lawz<br>AI JO</strong></span></div>
+<div class="stack">Next.js · FastAPI · Weaviate · Neo4j</div>
+<ol class="steps"><li><span>01</span>Ask in Arabic</li><li><span>02</span>Retrieve passages</li><li><span>03</span>Draft an explanation</li><li><span>04</span>Inspect citations</li></ol>
+<section class="duo chapter" id="problem"><div><span id="role"></span><h2>A citation you can open</h2></div>
+<div><p>A fluent answer can hide a weak source. For our AI.SPIRE capstone, we wanted readers to see the exact passage the assistant used and decide whether it supported the answer.</p><p>I led the team, developed the frontend and built the evaluation framework. I also worked on integration, quality checks across components, interpreting results and presenting our work.</p></div></section>
+<section class="duo chapter" id="architecture"><div><span id="rag"></span><span id="evidence"></span><h2>From question to source</h2></div>
+<div><p>The FastAPI service searches selected Jordanian labour-law material in Weaviate. The language model uses the retrieved text to draft an Arabic explanation. The backend generates citations from the records it returned.</p><p>The Next.js interface lets readers open the evidence beside the answer. A second view exposes passage identifiers and retrieval details. We explored a Neo4j graph separately as a proof of concept.</p></div></section><div id="gallery" class="proof"><div class="eyebrow" id="screenshots">Project images</div><div class="gallery"><a class="photo" data-expand href="../assets/images/projects/lawz-ai-jo/lawz-home.jpeg"><img src="../assets/images/projects/lawz-ai-jo/lawz-home.jpeg" alt="Lawz AI JO home screen" loading="lazy"><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="photo" data-expand href="../assets/images/projects/lawz-ai-jo/lawz-legal-assistant.jpeg"><img src="../assets/images/projects/lawz-ai-jo/lawz-legal-assistant.jpeg" alt="Arabic explanation with citations" loading="lazy"><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="photo" data-expand href="../assets/images/projects/lawz-ai-jo/lawz-retrieved-evidence.jpeg"><img src="../assets/images/projects/lawz-ai-jo/lawz-retrieved-evidence.jpeg" alt="Retrieved passages and source identifiers" loading="lazy"><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="photo" data-expand href="../assets/images/projects/lawz-ai-jo/lawz-retrieval-details.jpeg"><img src="../assets/images/projects/lawz-ai-jo/lawz-retrieval-details.jpeg" alt="Retrieval details and legal references" loading="lazy"><svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
+<section class="duo chapter" id="evaluation"><div><span id="limitations"></span><span id="limitations-title"></span><h2>How we evaluated Lawz</h2></div>
+<div><p>We froze a held-out set and used the top BM25 result as a baseline. That gave us a repeatable reference for reviewing retrieval quality. We also examined the answer and its citations together.</p><p>The evaluation framework is implemented. Final human review was pending in the capstone report, so I’m leaving the final score open. The prototype covers selected materials and provides information only. Seek professional advice for individual legal decisions.</p></div></section><div class="sectionhead following"><a class="link back" href="../#projects">All work <svg class="icon left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><a class="link" href="soc-copilot.html">Next · SOC Copilot <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article></main>
+<footer id="contact"><div class="wrap">
+<div class="eyebrow">Contact</div>
+<h2>Let’s talk<span>.</span></h2>
+<div class="address"><a class="link" href="mailto:osaidziad84@gmail.com">osaidziad84@gmail.com <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button id="copy" aria-label="Copy email address"><svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h12v13H8zM4 16V4h11"/></svg></button><small role="status" id="status"></small></div>
+<div class="end"><span>© 2026 Osaid Ziad Alhawamdeh</span><a class="link" href="https://github.com/OsaidZiad04">GitHub <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="link" href="https://www.linkedin.com/in/osaid-z-alhawamdeh/">LinkedIn <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="link" href="#top">Back to top <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div></div></footer>
+</body></html>
