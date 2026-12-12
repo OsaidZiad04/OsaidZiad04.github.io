@@ -124,7 +124,7 @@ function initSkills() {
         pinned=key;draw(key);
         if(matchMedia('(max-width:1050px)').matches) $('toolinfo').scrollIntoView({block:'nearest'});
       };
-      b.onpointerenter=e=>{if(e.pointerType==='mouse')draw(key)};
+      b.onpointerenter=e=>{if(e.pointerType==='mouse' && matchMedia('(min-width:1051px) and (hover:hover)').matches)draw(key)};
       b.onfocus=()=>draw(key);
       list.append(b);
     }
