@@ -105,8 +105,9 @@ function initProjects(){
     el.querySelector('p').after(details);
   });
   // Make the remaining applications available with a tap as well as a hover.
+  const rows=document.querySelectorAll('.other a.row');
   for(const [i,k] of [5,4,6].entries()){
-    const row=document.querySelectorAll('.other a.row')[i];
+    const row=rows[i]; if(!row)continue;
     const p=samples[k], detail=document.createElement('details');
     detail.className='extra';
     const summary=document.createElement('summary');summary.className='row';
