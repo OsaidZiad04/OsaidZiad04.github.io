@@ -150,3 +150,23 @@ figcaption{font-size:11px;letter-spacing:0}
 [dir=rtl] .tools .cv{font-size:0}
 #caption{max-width:95px}
 }
+
+/* Leave room for Arabic vowel marks and keep both social links together. */
+[dir=rtl] .intro h1{margin-block-start:.44em}
+[dir=rtl] .opening h1{text-align:right}
+[dir=rtl] .intro .actions{gap:22px}
+[dir=rtl] .row strong{text-align:right}
+@media(max-width:540px){
+  [dir=rtl] .intro .actions{gap:12px}
+  [dir=rtl] .intro .primary{padding-inline:13px;gap:6px;font-size:14px}
+  [dir=rtl] .intro .actions .link{font-size:13px}
+  [dir=rtl] .intro .role{font-size:17px}
+  [dir=rtl] .hero{padding-top:34px}
+  [dir=rtl] .intro p{line-height:1.65}
+  [dir=rtl] .intro .actions .link svg{display:none}
+  .toolgrid button{touch-action:manipulation}
+}
+@media(max-width:359px){
+  [dir=rtl] .intro .actions{gap:10px}
+  [dir=rtl] .intro .primary{padding-inline:11px;font-size:13px}
+}

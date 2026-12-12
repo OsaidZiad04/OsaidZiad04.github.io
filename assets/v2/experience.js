@@ -65,6 +65,41 @@ if(ar){
   }
 }
 
+const toolRoles={
+  python:['Data preparation, training and inference.','تجهيز البيانات وتدريب النماذج وتشغيلها.'],
+  java:['Object-oriented programming and data structures.','البرمجة كائنية التوجّه وهياكل البيانات.'],
+  javascript:['Browser interactions and local AI demonstrations.','التفاعل في المتصفح وتجارب الذكاء الاصطناعي المحلية.'],
+  sql:['Filtering, joining and aggregating table records.','تصفية السجلات وربط الجداول وتجميع النتائج.'],
+  pytorch:['Designing neural networks and training loops.','تصميم الشبكات العصبية وحلقات التدريب.'],
+  tensorflow:['Training and running deep learning models.','تدريب نماذج التعلّم العميق وتشغيلها.'],
+  scikitlearn:['Preprocessing features, fitting models and evaluating predictions.','تهيئة الخصائص وتدريب النماذج وتقييم التنبؤات.'],
+  opencv:['Extracting video frames and processing images.','استخراج إطارات الفيديو ومعالجة الصور.'],
+  huggingface:['Exploring pretrained models and tokenizers.','استكشاف النماذج المدرّبة مسبقاً وأدوات تجزئة النصوص.'],
+  llm:['Generating explanations and drafts from context.','توليد الشروحات والمسودات من السياق.'],
+  rag:['Retrieving evidence before drafting an answer.','استرجاع الأدلة قبل صياغة الإجابة.'],
+  agents:['Coordinating tools and steps to complete a task.','تنسيق الأدوات والخطوات لإتمام مهمة.'],
+  pandas:['Cleaning tables and analysing records.','تنظيف الجداول وتحليل السجلات.'],
+  numpy:['Vector operations and numerical arrays.','عمليات المتجهات والمصفوفات العددية.'],
+  matplotlib:['Plotting distributions and comparing results.','رسم التوزيعات ومقارنة النتائج.'],
+  jupyter:['Testing ideas in reproducible notebooks.','اختبار الأفكار في دفاتر تجارب قابلة لإعادة التشغيل.'],
+  fastapi:['Exposing retrieval and model services through typed endpoints.','ربط النماذج وخدمات الاسترجاع بالتطبيق من خلال واجهات برمجية.'],
+  flask:['Building lightweight web interfaces for model predictions.','تطوير واجهات ويب خفيفة لعرض التنبؤات.'],
+  rest:['Connecting clients and backend services over HTTP.','ربط الواجهات بالخدمات الخلفية عبر HTTP.'],
+  docker:['Packaging applications and dependencies in containers.','تجميع التطبيقات واعتمادياتها في حاويات.'],
+  postgresql:['Storing structured records and vectors with pgvector.','تخزين السجلات والمتجهات باستخدام امتداد pgvector.'],
+  mongodb:['Working with document-oriented data.','التعامل مع البيانات المخزنة كمستندات.'],
+  neo4j:['Modelling connections between entities in a graph.','نمذجة العلاقات بين الكيانات في رسم بياني.'],
+  weaviate:['Searching indexed passages by vector similarity.','البحث في المقاطع المفهرسة بتشابه المتجهات.'],
+  git:['Tracking changes and comparing revisions.','تتبّع التعديلات ومقارنة الإصدارات.'],
+  github:['Sharing repositories and automating checks.','مشاركة المستودعات وأتمتة الفحوص.'],
+  vscode:['Editing and debugging applications.','تحرير التطبيقات وتنقيح الأخطاء.'],
+  typescript:['Defining types for application data and components.','تحديد أنواع البيانات ومكوّنات التطبيق.'],
+  react:['Creating reusable components and managing interface state.','بناء مكوّنات قابلة لإعادة الاستخدام وإدارة حالة الواجهة.'],
+  nextjs:['Connecting React pages to server-side logic.','ربط صفحات React بمنطق الخادم.'],
+  html5:['Structuring accessible web pages.','تنظيم صفحات الويب وعناصرها الدلالية.'],
+  css3:['Responsive layouts, colour themes and motion.','تنسيق الشاشات المختلفة والألوان والحركة.']
+};
+
 function initSkills() {
   const section=$('skills');
   section.className='feature';
@@ -74,8 +109,9 @@ function initSkills() {
   function draw(key){
     const block=aboutTech(key);
     const examples=samples.filter(project=>project.keys.includes(key));
+    if(['scikitlearn','numpy','python'].includes(key))examples.push({name:t('Digit recognition','قراءة الأرقام'),href:local('?demo=digits#lab')});
     if(['git','github','css3','html5','javascript'].includes(key))examples.push({name:t('This portfolio','هذا الموقع'),href:git+'OsaidZiad04.github.io'});
-    $('toolinfo').innerHTML='<div><b>'+technologies[key]+' · '+t(...block)+'</b><p>'+t(block[2],block[3])+'</p></div><div>'+examples.map(p=>'<a class="link" href="'+p.href+'">'+p.name+' ↗</a>').join('')+'</div>';
+    $('toolinfo').innerHTML='<div><b>'+technologies[key]+' · '+t(...block)+'</b><p>'+t(...toolRoles[key])+'</p></div><div>'+examples.map(p=>'<a class="link" href="'+p.href+'">'+p.name+' ↗</a>').join('')+'</div>';
     for(const b of host.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.key===key));
   }
   for(let i=0;i<groups.length;i++){
@@ -84,7 +120,10 @@ function initSkills() {
     for(const key of techKeys.slice(i*4,i*4+4)){
       const b=document.createElement('button');
       b.dataset.key=key;b.innerHTML=icon(key)+'<span>'+technologies[key]+'</span>';
-      b.onclick=()=>{pinned=key;draw(key)};
+      b.onclick=()=>{
+        pinned=key;draw(key);
+        if(matchMedia('(max-width:1050px)').matches) $('toolinfo').scrollIntoView({block:'nearest'});
+      };
       b.onpointerenter=e=>{if(e.pointerType==='mouse')draw(key)};
       b.onfocus=()=>draw(key);
       list.append(b);
@@ -180,7 +219,8 @@ function commands(){
   function filter(){
     list.replaceChildren();selected=0;
     const q=field.value.toLowerCase().trim();
-    actions.filter(([name,,keywords])=>(name+' '+keywords).toLowerCase().includes(q)).forEach(([name,action])=>{
+    actions.filter(([name,,keywords])=>(name+' '+keywords).toLowerCase().includes(q))
+      .sort((a,b)=>Number(b[0].toLowerCase()===q)-Number(a[0].toLowerCase()===q)).forEach(([name,action])=>{
       const b=document.createElement('button');b.textContent=name;
       b.onclick=()=>{
         popup.close();
@@ -222,6 +262,7 @@ function commands(){
 commands();
 if(home){
   initProjects();initSkills();timeline();approach();initLab($('lab'),t,samples);
+  if(url.searchParams.get('demo')==='digits')$('lab').querySelectorAll('.switches button')[1].click();
   const rotate=$('rotate');
   rotate.onclick=async()=>{
     rotate.disabled=true;
